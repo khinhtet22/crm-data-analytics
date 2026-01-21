@@ -1,10 +1,5 @@
--- create database
-CREATE DATABASE IF NOT EXISTS crm_db;
-
-USE crm_db;
-
 -- create tables
-CREATE TABLE dim_account (
+CREATE TABLE IF NOT EXISTS dim_account (
     account_key INT AUTO_INCREMENT PRIMARY KEY,
     account_name VARCHAR(150) NOT NULL,
     sector VARCHAR(100),
@@ -16,7 +11,7 @@ CREATE TABLE dim_account (
     UNIQUE (account_name)
 );
 
-CREATE TABLE dim_product (
+CREATE TABLE IF NOT EXISTS dim_product (
     product_key INT AUTO_INCREMENT PRIMARY KEY,
     product_name VARCHAR(150) NOT NULL,
     series VARCHAR(100),
@@ -24,7 +19,7 @@ CREATE TABLE dim_product (
     UNIQUE (product_name)
 );
 
-CREATE TABLE dim_sales_agent (
+CREATE TABLE IF NOT EXISTS dim_sales_agent (
     sales_agent_key INT AUTO_INCREMENT PRIMARY KEY,
     sales_agent_name VARCHAR(150) NOT NULL,
     manager VARCHAR(150),
@@ -32,7 +27,7 @@ CREATE TABLE dim_sales_agent (
     UNIQUE (sales_agent_name)
 );
 
-CREATE TABLE fact_sales_pipeline (
+CREATE TABLE IF NOT EXISTS fact_sales_pipeline (
     sales_key BIGINT AUTO_INCREMENT PRIMARY KEY,
     opportunity_id VARCHAR(50) NOT NULL,
 
@@ -68,7 +63,7 @@ SELECT DISTINCT
     employees,
     office_location,
     subsidiary_of
-FROM crm_staging.stg_accounts;
+FROM crm_staging.accounts;
 
  -- load data into dim_product
 INSERT INTO crm_db.dim_product (
@@ -80,7 +75,7 @@ SELECT DISTINCT
     product,
     series,
     sales_price
-FROM crm_staging.stg_products;
+FROM crm_staging.products;
 
 
 -- load data into sales_agent
